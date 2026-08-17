@@ -16,6 +16,16 @@ export const RULES = Object.freeze({
   dealerHitsSoft17: false,
 });
 
+/**
+ * Restores a playable bankroll. Missing, invalid, or depleted saved values
+ * start a fresh £500 session instead of trapping the player at zero.
+ */
+export function restoreBankroll(storedValue) {
+  if (storedValue === null || storedValue === undefined || storedValue === '') return RULES.startingBankroll;
+  const amount = Number(storedValue);
+  return Number.isFinite(amount) && amount >= RULES.minimumBet ? amount : RULES.startingBankroll;
+}
+
 export function createDeck(random = Math.random) {
   const cards = [];
   for (const suit of SUITS) {

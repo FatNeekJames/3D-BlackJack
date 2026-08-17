@@ -5,6 +5,7 @@ import {
   PHASE,
   createDeck,
   dealerShouldHit,
+  restoreBankroll,
   resolveHand,
   scoreHand,
 } from '../src/game/blackjack.js';
@@ -59,4 +60,11 @@ test('bet and double down accounting are safe', () => {
 
 test('the default table bankroll starts at five hundred pounds', () => {
   assert.equal(new BlackjackGame().bankroll, 500);
+});
+
+test('missing or depleted saved balances restore a playable £500 bankroll', () => {
+  assert.equal(restoreBankroll(null), 500);
+  assert.equal(restoreBankroll('0'), 500);
+  assert.equal(restoreBankroll('not-a-number'), 500);
+  assert.equal(restoreBankroll('275'), 275);
 });

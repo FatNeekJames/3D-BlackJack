@@ -12,7 +12,7 @@
 import * as THREE from 'three';
 import '../style.css';
 import { CasinoAudio } from './audio.js';
-import { BlackjackGame, PHASE, RULES, dealerShouldHit, scoreHand } from './game/blackjack.js';
+import { BlackjackGame, PHASE, RULES, dealerShouldHit, restoreBankroll, scoreHand } from './game/blackjack.js';
 import { CardView, CARD } from './render/card.js';
 import { celebrate } from './render/effects.js';
 import { CasinoScene } from './render/scene.js';
@@ -27,8 +27,8 @@ const DEAL_ORIGIN = new THREE.Vector3(3.12, 0.8, -1.15);
 
 class Velvet21 {
   constructor() {
-    const saved = Number(localStorage.getItem(STORAGE_KEY));
-    this.game = new BlackjackGame({ bankroll: Number.isFinite(saved) && saved >= 0 ? saved : RULES.startingBankroll });
+    const bankroll = restoreBankroll(localStorage.getItem(STORAGE_KEY));
+    this.game = new BlackjackGame({ bankroll });
     this.textures = getCardTextures();
     this.scene = new CasinoScene(document.getElementById('table-canvas'), this.textures);
     this.ui = new GameUI();
