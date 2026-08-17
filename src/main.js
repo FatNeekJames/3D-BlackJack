@@ -21,7 +21,8 @@ import { updateBetStack } from './render/table.js';
 import { easing, tween, wait } from './render/tween.js';
 import { GameUI } from './ui.js';
 
-const STORAGE_KEY = 'velvet21.bankroll.v1';
+// Versioned so this £500 bankroll replaces balances from the previous USD build.
+const STORAGE_KEY = 'velvet21.bankroll.gbp.v2';
 const DEAL_ORIGIN = new THREE.Vector3(3.12, 0.8, -1.15);
 
 class Velvet21 {
@@ -95,7 +96,7 @@ class Velvet21 {
     if (this.busy) return;
     if (this.game.addBet(amount)) {
       this.audio.click();
-      this.ui.setStatus('BETTING OPEN', `Bet $${this.game.bet}`, 'Add chips or deal when ready');
+      this.ui.setStatus('BETTING OPEN', `Bet £${this.game.bet}`, 'Add chips or deal when ready');
       this.sync();
     }
   }
@@ -136,7 +137,7 @@ class Velvet21 {
   async deal() {
     if (this.busy || this.game.phase !== PHASE.BETTING) return;
     if (!this.game.beginRound()) {
-      this.ui.toast(`Minimum bet is $${RULES.minimumBet}`);
+      this.ui.toast(`Minimum bet is £${RULES.minimumBet}`);
       return;
     }
     this.busy = true;
@@ -196,7 +197,7 @@ class Velvet21 {
     this.audio.click();
     const card = this.game.doubleDown();
     this.save();
-    this.ui.setStatus('DOUBLE DOWN', `Stake $${this.game.stake}`, 'One final card');
+    this.ui.setStatus('DOUBLE DOWN', `Stake £${this.game.stake}`, 'One final card');
     this.sync();
     await this.animateCard('player', card, true);
     if (scoreHand(this.game.player).bust) {
@@ -236,11 +237,11 @@ class Velvet21 {
     const outcome = this.game.settle();
     this.save();
     const messages = {
-      blackjack: ['BLACKJACK', 'Blackjack!', `You win $${outcome.profit}`, 'win'],
-      win: ['WINNER', scoreHand(this.game.dealer).bust ? 'Dealer busts!' : 'You win!', `Profit $${outcome.profit}`, 'win'],
+      blackjack: ['BLACKJACK', 'Blackjack!', `You win £${outcome.profit}`, 'win'],
+      win: ['WINNER', scoreHand(this.game.dealer).bust ? 'Dealer busts!' : 'You win!', `Profit £${outcome.profit}`, 'win'],
       push: ['PUSH', 'A perfect tie', 'Your stake is returned', ''],
-      bust: ['HAND OVER', 'You bust', `Lost $${this.game.stake}`, 'loss'],
-      loss: ['HAND OVER', scoreHand(this.game.dealer).blackjack ? 'Dealer blackjack' : 'Dealer wins', `Lost $${this.game.stake}`, 'loss'],
+      bust: ['HAND OVER', 'You bust', `Lost £${this.game.stake}`, 'loss'],
+      loss: ['HAND OVER', scoreHand(this.game.dealer).blackjack ? 'Dealer blackjack' : 'Dealer wins', `Lost £${this.game.stake}`, 'loss'],
     };
     const [kicker, title, detail, tone] = messages[outcome.result];
     this.ui.setStatus(kicker, title, detail, tone);
@@ -270,11 +271,11 @@ class Velvet21 {
     if (this.game.bankroll < RULES.minimumBet) {
       this.game.resetBankroll();
       this.save();
-      this.ui.toast('Fresh bankroll: $1,000');
+      this.ui.toast('Fresh bankroll: £500');
     }
     this.ui.dealerRevealed = false;
     this.busy = false;
-    this.ui.setStatus('BETTING OPEN', this.game.bet ? `Bet $${this.game.bet}` : 'Place your bet', 'Adjust chips or deal again');
+    this.ui.setStatus('BETTING OPEN', this.game.bet ? `Bet £${this.game.bet}` : 'Place your bet', 'Adjust chips or deal again');
     this.sync();
   }
 }

@@ -1,6 +1,6 @@
 import { PHASE, RULES, cardValue, scoreHand } from './game/blackjack.js';
 
-const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
+const money = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 2 });
 const byId = (id) => document.getElementById(id);
 
 export class GameUI {
@@ -35,7 +35,7 @@ export class GameUI {
     el.stand.disabled = busy;
     el.double.disabled = busy || !game.canDouble;
     for (const chip of el.chips) chip.disabled = busy || game.bet + Number(chip.dataset.bet) > game.bankroll;
-    el.newRound.querySelector('span').textContent = game.bankroll < RULES.minimumBet ? 'Start over with $1,000' : 'Deal next hand';
+    el.newRound.querySelector('span').textContent = game.bankroll < RULES.minimumBet ? 'Start over with £500' : 'Deal next hand';
   }
 
   scoreLabel(score) {

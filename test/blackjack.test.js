@@ -56,3 +56,7 @@ test('bet and double down accounting are safe', () => {
   assert.equal(game.bankroll, 50);
   assert.equal(game.stake, 50);
 });
+
+test('the default table bankroll starts at five hundred pounds', () => {
+  assert.equal(new BlackjackGame().bankroll, 500);
+});
